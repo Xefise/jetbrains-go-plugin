@@ -1,4 +1,4 @@
-# Go (gopls) for WebStorm
+# GoLSP
 
 Go support for WebStorm and other JetBrains IDEs that don't have the official Go plugin.
 

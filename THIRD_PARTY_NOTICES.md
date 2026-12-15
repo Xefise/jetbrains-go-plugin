@@ -140,3 +140,11 @@ This project contains code modified from the following sources. Each ported file
   - `convertToProjectData` → `GoCoverageRunner.kt` (`projectData`)
   - `normalizeFilePath` → `GoCoverageEngine.kt` (`pathKey`)
 - Changes: ported to Kotlin; input is per-line hits of a Go cover profile; partial lines get the PARTIAL status.
+
+## Go gopher
+
+- Source: https://go.dev/blog/gopher, https://go.dev/brand
+- Licence: Creative Commons Attribution 4.0 International — https://creativecommons.org/licenses/by/4.0/
+- Author: Renée French
+- Artwork only, no code: `src/main/resources/META-INF/pluginIcon.svg` is based on the Go gopher character.
+- Changes: redrawn from scratch as a simplified head and paws behind an editor panel.

@@ -39,6 +39,7 @@ a test runner, coverage and toolchain setup on top.
 ## Requirements
 
 - WebStorm 2026.3 or newer (build 263+); other JetBrains IDEs without the Go plugin should work too
+- Tested on macOS; Windows and Linux should work but are not tested regularly, reports are welcome
 - [LSP4IJ](https://plugins.jetbrains.com/plugin/23257-lsp4ij) 0.21.0 or newer
 - Go installed on the machine
 - The project must be trusted: in an untrusted project neither `go` nor gopls is started

@@ -58,6 +58,13 @@ intellijPlatform {
         }
     }
 
+    // Key and password come from the environment only; without them signPlugin is skipped.
+    signing {
+        certificateChainFile = layout.file(providers.environmentVariable("CERTIFICATE_CHAIN_FILE").map(::File))
+        privateKeyFile = layout.file(providers.environmentVariable("PRIVATE_KEY_FILE").map(::File))
+        password = providers.environmentVariable("PRIVATE_KEY_PASSWORD")
+    }
+
     pluginVerification {
         ides {
             local(webstormPath)

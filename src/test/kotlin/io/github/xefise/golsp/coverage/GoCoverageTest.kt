@@ -181,12 +181,13 @@ class GoCoverageTest : BasePlatformTestCase() {
         assertNull(directories[calc])
     }
 
-    fun testEditorKeyOfASourceFileMatchesTheLoadedClass() {
+    fun testKeyOfASourceFileMatchesTheLoadedClass() {
         val file = myFixture.addFileToProject("calc/calc.go", "package calc\n")
-        val engine = GoCoverageEngine()
-        assertEquals(setOf(GoCoverageEngine.pathKey(file.virtualFile.path)), engine.getQualifiedNames(file))
-        assertTrue(engine.coverageEditorHighlightingApplicableTo(file))
-        assertFalse(engine.coverageEditorHighlightingApplicableTo(myFixture.addFileToProject("calc/calc_test.go", "package calc\n")))
+        assertEquals(setOf(GoCoverageEngine.pathKey(file.virtualFile.path)), GoCoverageEngine().getQualifiedNames(file))
+    }
+
+    fun testPlatformEditorAnnotatorIsOffForGoSources() {
+        assertFalse(GoCoverageEngine().coverageEditorHighlightingApplicableTo(myFixture.addFileToProject("calc/calc.go", "package calc\n")))
     }
 
     fun testGoTestConfigurationRunsWithCoverage() {

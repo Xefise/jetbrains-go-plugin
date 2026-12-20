@@ -48,15 +48,8 @@
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
     ]]></description>
     <change-notes><![CDATA[
-        <p>First release on JetBrains Marketplace. Changes since the 0.1.0 beta on GitHub:</p>
         <ul>
-            <li>The plugin is now called GoLSP</li>
-            <li>Added the Run with Race Detector action, enabled in settings</li>
-            <li>Added configurable colors for channel identifiers</li>
-            <li>Added actions to open inspection settings or disable an analyzer right from its diagnostic</li>
-            <li>Fixed a parameter info crash on functions without parameters</li>
-            <li>Fixed extra indentation after <code>switch</code> and <code>select</code> braces</li>
-            <li>Fixed the module not reloading after gopls adds a dependency with <code>go get</code></li>
+            <li>Coverage highlighting in the Go editor no longer relies on internal IDE API</li>
         </ul>
     ]]></change-notes>
 

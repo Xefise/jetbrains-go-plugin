@@ -25,6 +25,7 @@ class GoCoverageAnnotator(project: Project) : BaseCoverageAnnotator(project) {
 
     override fun onSuiteChosen(newSuite: CoverageSuitesBundle?) {
         super.onSuiteChosen(newSuite)
+        GoCoverageEditorHighlighter.getInstance(project).suiteChanged()
         files = emptyMap()
         directories = emptyMap()
     }
@@ -38,6 +39,7 @@ class GoCoverageAnnotator(project: Project) : BaseCoverageAnnotator(project) {
         }
         files = fileLines(data)
         directories = directoryLines(files)
+        GoCoverageEditorHighlighter.getInstance(project).suiteLoaded(suite)
     }
 
     override fun getFileCoverageInformationString(

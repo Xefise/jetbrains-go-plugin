@@ -18,7 +18,6 @@ import com.intellij.openapi.util.io.FileUtil
 import com.intellij.psi.PsiFile
 import io.github.xefise.golsp.test.GoTestConfiguration
 import java.nio.file.InvalidPathException
-import java.nio.file.Path
 
 /** Coverage of Go Test runs; profile data is keyed by the normalized path of each source file. */
 class GoCoverageEngine : CoverageEngine() {
@@ -54,14 +53,12 @@ class GoCoverageEngine : CoverageEngine() {
 
     override fun getCoverageAnnotator(project: Project): CoverageAnnotator = GoCoverageAnnotator.getInstance(project)
 
-    override fun coverageEditorHighlightingApplicableTo(psiFile: PsiFile): Boolean = isGoSource(psiFile)
+    // The platform's editor annotator needs internal API to map files to profile data; GoCoverageEditorHighlighter does it instead.
+    override fun coverageEditorHighlightingApplicableTo(psiFile: PsiFile): Boolean = false
 
     override fun acceptedByFilters(psiFile: PsiFile, suite: CoverageSuitesBundle): Boolean = isGoSource(psiFile)
 
     override fun getQualifiedNames(sourceFile: PsiFile): Set<String> = setOfNotNull(key(sourceFile))
-
-    // Internal API, but the editor gutter asks only this one (getQualifiedNames is used when there are no output paths).
-    override fun getQualifiedName(outputFile: Path, sourceFile: PsiFile): String? = key(sourceFile)
 
     override fun createCoverageViewExtension(project: Project, suiteBundle: CoverageSuitesBundle): CoverageViewExtension =
         DirectoryCoverageViewExtension(project, getCoverageAnnotator(project), suiteBundle)
